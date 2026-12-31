@@ -1,7 +1,8 @@
 # Locked In — Open-Source Distraction Blocker & Cyber Awareness
 
 - **Official Repository:** https://github.com/hemlius-darcot/Locked-In-Open-Source
-- **Official APK Download (GitHub Releases):** https://github.com/hemlius-darcot/Locked-In-Open-Source/releases/latest
+- **Official APK Download (GitHub Actions CI Releases):** https://github.com/hemlius-darcot/Locked-In-Open-Source/releases/latest
+- **CI/CD Build Workflow:** [.github/workflows/release.yml](.github/workflows/release.yml) (runs `flutter test` and builds signed release APKs directly from this public repository)
 
 Locked In is a student focus and digital-addiction control app built to help students block distracting apps/websites and stay disciplined with a self-imposed Time Lock:
 - **Standard Lock Mode:** Screen Overlay + Accessibility Guard + Device Admin + Battery Exemption (no account logout or Wi-Fi required; Device Admin auto-disables on unlock).
