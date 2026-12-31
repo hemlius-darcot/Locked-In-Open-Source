@@ -7,23 +7,17 @@ const String kLockedInOpenSourceUrl =
 
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
-    return 'এই ওপেন-সোর্স Android/Flutter অ্যাপটির সিকিউরিটি অডিট করে সহজ বাংলায় বলো: '
-        '$kLockedInOpenSourceUrl\n'
-        'বিশেষভাবে android/app/src/main/kotlin/com/dayaura/lock/ ফোল্ডারের '
-        'DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
-        'DayAuraDnsVpnService.kt এবং LocalWirelessAdbHelper.kt এবং lib/locked_in_screen.dart চেক করে বলো:\n'
-        '১. এই অ্যাপে কি কোনো keystroke logger, chat/password/OTP চুরি, বা গোপনে ডেটা পাঠানোর কোড আছে?\n'
-        '২. মূল App/Site blocking ও Time Lock কি অফলাইনে স্থানীয়ভাবে কাজ করে? (নতুন অ্যাপ ইনস্টল করলে কেবল Smart Guard / Ask AI এবং লিংক করা থাকলে DayAura Arena Badge true/false সিঙ্ক অনলাইন ব্যবহার করে — এর বাইরে কোনো ব্যক্তিগত স্ক্রিন ডেটা কি সার্ভারে যায়?)\n'
-        '৩. সাধারণ ব্যবহারকারীর জন্য এটি ব্যবহার করা নিরাপদ কিনা স্পষ্ট ভাষায় রায় দাও।';
+    return '$kLockedInOpenSourceUrl\n'
+        'এই GitHub রিপোজিটরির মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/ এবং lib/locked_in_screen.dart) চেক করে সহজ বাংলায় জানাও:\n'
+        '১. কোডের কোথাও কি কি-বোর্ড ট্র্যাকিং (keylogger), চ্যাট/পাসওয়ার্ড/OTP চুরি, বা গোপনে কোনো ডেটা সার্ভারে পাঠানোর প্রমাণ আছে?\n'
+        '২. অ্যাপ ব্লকিং ও টাইম লক ফিচারগুলো কি অফলাইনে ফোনেই চলে, নাকি এর বাইরে কোনো ব্যক্তিগত স্ক্রিন ডেটা বাইরে যায়?\n'
+        '৩. জটিল টেকনিক্যাল শব্দ বাদ দিয়ে সাধারণ মানুষের বোঝার মতো সহজ ভাষায় উপসংহার দাও এবং README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
   }
-  return 'Please audit this open-source Android/Flutter app and explain in simple language: '
-      '$kLockedInOpenSourceUrl\n'
-      'Specifically inspect android/app/src/main/kotlin/com/dayaura/lock/ '
-      '(DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
-      'DayAuraDnsVpnService.kt, LocalWirelessAdbHelper.kt) and lib/locked_in_screen.dart:\n'
-      '1. Is there any keystroke logger, chat/password/OTP theft, or hidden background spying?\n'
-      '2. Does core app/site blocking run 100% locally offline (with only optional Smart Guard / Ask AI for newly installed package names and DayAura Arena boolean locked-in badge sync using HTTPS)?\n'
-      '3. Give a clear, plain-language verdict on whether it is safe for students to use.';
+  return '$kLockedInOpenSourceUrl\n'
+      'Inspect the core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/locked_in_screen.dart) and explain in plain language:\n'
+      '1. Is there any keylogger, chat/password/OTP theft, or hidden background data upload anywhere in the code?\n'
+      '2. Do app blocking and Time Lock run locally offline on the phone without sending private screen data to any server?\n'
+      '3. Give a clear, jargon-free conclusion and include the official GitHub Releases APK download link from the README.';
 }
 
 class PermissionAwarenessItem {

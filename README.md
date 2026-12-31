@@ -1,6 +1,7 @@
 # Locked In — Open-Source Distraction Blocker & Cyber Awareness
 
-**Repository:** https://github.com/hemlius-darcot/Locked-In-Open-Source
+- **Official Repository:** https://github.com/hemlius-darcot/Locked-In-Open-Source
+- **Official APK Download (GitHub Releases):** https://github.com/hemlius-darcot/Locked-In-Open-Source/releases/latest
 
 Locked In is a standalone Android focus & distraction-blocking app with:
 - **Standard Lock Mode:** Screen Overlay + Accessibility Guard + Device Admin + Battery Exemption (no account logout or Wi-Fi required; Device Admin auto-disables on unlock).

@@ -1263,43 +1263,6 @@ class MainActivity : FlutterActivity() {
                         }
                     }.start()
                 }
-                "removeSecondaryUsersViaShizuku" -> {
-                    val isRunning = try { Shizuku.pingBinder() } catch (_: Throwable) { false }
-                    if (!isRunning) {
-                        result.success(mapOf("success" to false, "message" to "Shizuku not running"))
-                        return@setMethodCallHandler
-                    }
-                    Thread {
-                        try {
-                            val binder = Shizuku.getBinder()
-                            val shizukuService = moe.shizuku.server.IShizukuService.Stub.asInterface(binder)
-                            val listProc = shizukuService.newProcess(arrayOf("pm", "list", "users"), null, null)
-                            val listOut = listProc.inputStream?.let { android.os.ParcelFileDescriptor.AutoCloseInputStream(it).bufferedReader().readText() } ?: ""
-                            listProc.waitFor()
-                            try { listProc.destroy() } catch (_: Throwable) {}
-
-                            val regex = Regex("""UserInfo\{(\d+):""")
-                            var count = 0
-                            for (m in regex.findAll(listOut)) {
-                                val uid = m.groupValues[1].toIntOrNull()
-                                if (uid != null && uid != 0) {
-                                    val remProc = shizukuService.newProcess(arrayOf("pm", "remove-user", uid.toString()), null, null)
-                                    remProc.waitFor()
-                                    try { remProc.destroy() } catch (_: Throwable) {}
-                                    count++
-                                }
-                            }
-                            Thread.sleep(600L)
-                            Handler(Looper.getMainLooper()).post {
-                                result.success(mapOf("success" to true, "removedCount" to count))
-                            }
-                        } catch (t: Throwable) {
-                            Handler(Looper.getMainLooper()).post {
-                                result.success(mapOf("success" to false, "message" to (t.message ?: "Failed to remove users")))
-                            }
-                        }
-                    }.start()
-                }
                 "openDualAppsSettings" -> {
                     try {
                         val intent = Intent().apply {
