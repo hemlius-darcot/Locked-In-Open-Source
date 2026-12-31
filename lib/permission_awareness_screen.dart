@@ -8,15 +8,17 @@ const String kLockedInOpenSourceUrl =
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
-        'এই GitHub রিপোজিটরির মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/ এবং lib/locked_in_screen.dart) চেক করে সহজ বাংলায় জানাও:\n'
-        '১. কোডের কোথাও কি কি-বোর্ড ট্র্যাকিং (keylogger), চ্যাট/পাসওয়ার্ড/OTP চুরি, বা গোপনে কোনো ডেটা সার্ভারে পাঠানোর প্রমাণ আছে?\n'
-        '২. অ্যাপ ব্লকিং ও টাইম লক ফিচারগুলো কি অফলাইনে ফোনেই চলে, নাকি এর বাইরে কোনো ব্যক্তিগত স্ক্রিন ডেটা বাইরে যায়?\n'
+        'Locked In হলো ছাত্রদের পড়াশোনায় মনোযোগ ধরে রাখার জন্য তৈরি একটি Digital Addiction Blocker ও Self-Control Time Lock অ্যাপ — যা সোশ্যাল মিডিয়া, ডিস্ট্র্যাকশন অ্যাপ ও ক্ষতিকর ওয়েবসাইট ব্লক করতে সাহায্য করে।\n'
+        'এই GitHub রিপোজিটরির মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/ এবং lib/locked_in_screen.dart) এর উদ্দেশ্য অনুযায়ী যাচাই করে সহজ বাংলায় জানাও:\n'
+        '১. কোডের কোথাও কি কি-বোর্ড ট্র্যাকিং (keylogger), চ্যাট/পাসওয়ার্ড/OTP চুরি, বা গোপনে কোনো ব্যক্তিগত স্ক্রিন ডেটা সার্ভারে পাঠানোর প্রমাণ আছে?\n'
+        '২. সব পারমিশন (Accessibility, Overlay, Device Admin, Device Owner) ও Smart Guard / Ask AI কি শুধু অ্যাপের মূল উদ্দেশ্যের (ফোকাস ও ব্লকিং) জন্যই ব্যবহৃত হয়েছে?\n'
         '৩. জটিল টেকনিক্যাল শব্দ বাদ দিয়ে সাধারণ মানুষের বোঝার মতো সহজ ভাষায় উপসংহার দাও এবং README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
   }
   return '$kLockedInOpenSourceUrl\n'
-      'Inspect the core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/locked_in_screen.dart) and explain in plain language:\n'
-      '1. Is there any keylogger, chat/password/OTP theft, or hidden background data upload anywhere in the code?\n'
-      '2. Do app blocking and Time Lock run locally offline on the phone without sending private screen data to any server?\n'
+      'Locked In is a student focus and digital-addiction control app built to help students block distracting apps/websites and stay disciplined with a self-imposed Time Lock.\n'
+      'Inspect the core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/locked_in_screen.dart) against this purpose and explain in plain language:\n'
+      '1. Is there any keylogger, chat/password/OTP theft, or hidden background screen-data upload anywhere in the code?\n'
+      '2. Are all requested permissions (Accessibility, Overlay, Device Admin, Device Owner) and Smart Guard / Ask AI used strictly for the app\'s focus & blocking purpose?\n'
       '3. Give a clear, jargon-free conclusion and include the official GitHub Releases APK download link from the README.';
 }
 
@@ -277,10 +279,10 @@ class PermissionAwarenessPage extends StatelessWidget {
                     Text(
                       LockedInI18n.tr(
                         '1. Open-Source Code Audit: Anyone can inspect every line of Locked In\'s source code on GitHub.\n'
-                        '2. Offline Core Guard: App/site blocking works 100% locally on your phone — no screen text, chats, or passwords ever leave your device. (Only optional Smart Guard / Ask AI checks newly installed app package names via HTTPS, and Arena syncs a boolean locked-in badge if linked.)\n'
+                        '2. Local Blocking + HTTPS Sync: App/site blocking runs locally on your phone (no screen text, chats, or passwords ever leave your device). Smart Guard / Ask AI checks newly installed app package names via HTTPS, and Arena syncs a boolean locked-in badge if linked.\n'
                         '3. Network Data Check: Go to Phone Settings -> Apps -> Locked In -> Mobile data & Wi-Fi to verify minimal data usage.',
                         '১. ওপেন-সোর্স কোড অডিট: GitHub-এ গিয়ে যে কেউ Locked In-এর প্রতিটি লাইন কোড নিজেই যাচাই করতে পারবেন।\n'
-                        '২. অফলাইন কোর গার্ড: অ্যাপ ও সাইট ব্লকিং সম্পূর্ণ অফলাইনে ফোনেই চলে — কোনো স্ক্রিন টেক্সট, চ্যাট বা পাসওয়ার্ড কখনো সার্ভারে যায় না। (শুধুমাত্র ঐচ্ছিক Smart Guard / Ask AI নতুন ইনস্টল করা অ্যাপ যাচাই করতে এবং Arena ব্যাজ true/false সিঙ্ক করতে HTTPS ব্যবহার করে।)\n'
+                        '২. লোকাল ব্লকিং + HTTPS সিঙ্ক: অ্যাপ ও সাইট ব্লকিং ফোনেই চলে — কোনো স্ক্রিন টেক্সট, চ্যাট বা পাসওয়ার্ড কখনো সার্ভারে যায় না। শুধুমাত্র Smart Guard / Ask AI নতুন ইনস্টল করা অ্যাপ যাচাই করতে এবং Arena ব্যাজ true/false সিঙ্ক করতে HTTPS ব্যবহার করে।\n'
                         '৩. নেটওয়ার্ক ডেটা চেক: ফোনের Settings -> Apps -> Locked In -> Data usage-এ গিয়ে নিজেই ডেটা ব্যবহার যাচাই করতে পারবেন।',
                       ),
                       style: TextStyle(
