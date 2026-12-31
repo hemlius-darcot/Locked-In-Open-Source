@@ -8,15 +8,15 @@ const String kLockedInOpenSourceUrl =
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
-        'Locked In হলো ছাত্রদের পড়াশোনায় মনোযোগ ধরে রাখার জন্য তৈরি একটি Digital Addiction Blocker ও Self-Control Time Lock অ্যাপ — যা সোশ্যাল মিডিয়া, ডিস্ট্র্যাকশন অ্যাপ ও ক্ষতিকর ওয়েবসাইট ব্লক করতে সাহায্য করে।\n'
-        'এই GitHub রিপোজিটরির মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/ এবং lib/locked_in_screen.dart) এর উদ্দেশ্য অনুযায়ী যাচাই করে সহজ বাংলায় জানাও:\n'
+        'Locked In হলো ছাত্রদের পড়াশোনায় মনোযোগ ধরে রাখার জন্য তৈরি একটি ফ্রি ও ওপেন-সোর্স Digital Addiction Blocker ও Self-Control Time Lock অ্যাপ — যা সোশ্যাল মিডিয়া, ডিস্ট্র্যাকশন অ্যাপ ও ক্ষতিকর ওয়েবসাইট ব্লক করতে সাহায্য করে।\n'
+        'এই GitHub রিপোজিটরির README এবং মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/, lib/locked_in_screen.dart এবং lib/distraction_service.dart) এর উদ্দেশ্য অনুযায়ী যাচাই করে সহজ বাংলায় জানাও:\n'
         '১. কোডের কোথাও কি কি-বোর্ড ট্র্যাকিং (keylogger), চ্যাট/পাসওয়ার্ড/OTP চুরি, বা গোপনে কোনো ব্যক্তিগত স্ক্রিন ডেটা সার্ভারে পাঠানোর প্রমাণ আছে?\n'
         '২. সব পারমিশন (Accessibility, Overlay, Device Admin, Device Owner) ও Smart Guard / Ask AI কি শুধু অ্যাপের মূল উদ্দেশ্যের (ফোকাস ও ব্লকিং) জন্যই ব্যবহৃত হয়েছে?\n'
         '৩. জটিল টেকনিক্যাল শব্দ বাদ দিয়ে সাধারণ মানুষের বোঝার মতো সহজ ভাষায় উপসংহার দাও এবং README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
   }
   return '$kLockedInOpenSourceUrl\n'
-      'Locked In is a student focus and digital-addiction control app built to help students block distracting apps/websites and stay disciplined with a self-imposed Time Lock.\n'
-      'Inspect the core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/locked_in_screen.dart) against this purpose and explain in plain language:\n'
+      'Locked In is a free, open-source student focus and digital-addiction control app built to help students block distracting apps/websites and stay disciplined with a self-imposed Time Lock.\n'
+      'Inspect the README and core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/, lib/locked_in_screen.dart, and lib/distraction_service.dart) against this purpose and explain in plain language:\n'
       '1. Is there any keylogger, chat/password/OTP theft, or hidden background screen-data upload anywhere in the code?\n'
       '2. Are all requested permissions (Accessibility, Overlay, Device Admin, Device Owner) and Smart Guard / Ask AI used strictly for the app\'s focus & blocking purpose?\n'
       '3. Give a clear, jargon-free conclusion and include the official GitHub Releases APK download link from the README.';
