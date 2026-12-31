@@ -1,0 +1,343 @@
+{
+  "doc_id": "locked_in_paper",
+  "doc_title": "Locked In Paper",
+  "doc_subtitle": "مکمل گائیڈ، Play Protect حفاظتی وضاحت اور سخت سیٹ اپ مراحل",
+  "version": "2.1.0",
+  "sections": [
+    {
+      "id": "introduction",
+      "category": "",
+      "title": "Locked In کیا ہے؟",
+      "subtitle": "",
+      "icon": "security",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Locked In، DayAura کی مخصوص سخت خود ضبطی اور خلفشار روکنے والی ساتھی ایپ (com.dayaura.lock) ہے۔ یہ اینڈرائیڈ Device Owner، روزانہ ایپ حدود، Browser Guard اور 24/7 انسٹال ختم کرنے سے تحفظ فراہم کرتی ہے۔"
+        },
+        {
+          "type": "paragraph",
+          "text": "آپ کی خفیہ DayAura بیک اپ فائل اور 6 ہندسوں کے PIN سے جڑ کر یہ خودکار طور پر آپ کا Locked In بیج Arena میں دکھاتی ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "why_and_who",
+      "category": "",
+      "title": "Locked In کیوں استعمال کریں اور یہ کس کے لیے ہے؟",
+      "subtitle": "",
+      "icon": "psychology",
+      "blocks": [
+        {
+          "type": "bullet",
+          "text": "کیوں استعمال کریں: عام بلاکر لالچ کے وقت فوراً بند یا حذف کیے جا سکتے ہیں، لیکن Time Lock وقت پورا ہونے تک ہر چالاکی کو روکتا ہے۔"
+        },
+        {
+          "type": "bullet",
+          "text": "کس کے لیے ہے: امتحانات کی تیاری کرنے والے طلبہ، پروگرامرز اور اسکرین یا نقصان دہ ویب سائٹس کی لت چھوڑنے کے خواہشمند افراد۔"
+        },
+        {
+          "type": "callout",
+          "callout_type": "warning",
+          "subtitle": "اہم انتباہ",
+          "text": "Time Lock صرف تب چالو کریں جب آپ وقت مکمل ہونے تک ناقابلِ واپسی پابندیاں قبول کرنے کے لیے تیار ہوں۔"
+        }
+      ]
+    },
+    {
+      "id": "play_protect",
+      "category": "",
+      "title": "Play Protect تنصیب کے وقت انتباہ کیوں دیتا ہے اور یہ محفوظ کیوں ہے؟",
+      "subtitle": "",
+      "icon": "verified_user",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "گوگل پلے اسٹور عام ایپس کو Device Owner، Device Admin اور Accessibility URL فلٹرنگ کی اجازت نہیں دیتا، اس لیے DayAura کو آسان رکھنے کے لیے Locked In کو الگ ایپ بنایا گیا ہے۔"
+        },
+        {
+          "type": "bullet",
+          "text": "100% رازداری: ایپ کبھی آپ کے پیغامات، تصاویر یا پاس ورڈ نہیں پڑھتی اور تمام جانچ صرف فون کے اندر ہوتی ہے۔"
+        },
+        {
+          "type": "callout",
+          "callout_type": "tip",
+          "subtitle": "محفوظ طریقے سے انسٹال کریں",
+          "text": "Play Protect انتباہ آنے پر 'More details' ← 'Install anyway' پر ٹیپ کریں۔"
+        }
+      ]
+    },
+    {
+      "id": "how_to_use",
+      "category": "",
+      "title": "ایپ کو کیسے استعمال کریں؟",
+      "subtitle": "",
+      "icon": "school",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "1. لاکڈ ان سیٹ اپ گائیڈ (سخت خود پر قابو)"
+        },
+        {
+          "type": "walkthrough",
+          "asset_path": "assets/screenshots/photo_2026-11-20_20-29-01.jpg",
+          "subtitle": "1. لاکڈ ان سیٹ اپ گائیڈ (سخت خود پر قابو)",
+          "caption": "لاکڈ ان مکمل گائیڈ",
+          "text": "انٹرایکٹو مرحلہ وار گائیڈ کھولنے کے لیے یہاں ٹیپ کریں۔",
+          "steps": [
+            {
+              "step": 1,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-17-09.jpg"
+              ],
+              "subtitle": "First, install the Shizuku app from the Google Play Store.",
+              "more": "What is Shizuku and why is it needed: Shizuku is a secure open-source tool that allows apps to directly access elevated Android system APIs (ADB) wirelessly without root privileges. DayAura uses Shizuku to wirelessly provision Device Owner mode directly on your device, enabling hardcore distraction freezing without needing a PC."
+            },
+            {
+              "step": 2,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_21-56-23.jpg"
+              ],
+              "subtitle": "Open Shizuku and click on 'Pairing'.",
+              "more": "Clicking 'Pairing' begins the local Android Wireless Debugging handshake."
+            },
+            {
+              "step": 3,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-21-47.jpg"
+              ],
+              "subtitle": "Immediately, a pairing notification will appear in your status bar.",
+              "more": "The notification is ready to receive your 6-digit wireless pairing code."
+            },
+            {
+              "step": 4,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-22-58.jpg"
+              ],
+              "subtitle": "Open Settings and make sure Developer options is activated.",
+              "more": "Developer options can be enabled by tapping 'Build Number' 7 times in About Phone."
+            },
+            {
+              "step": 5,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-23-25.jpg"
+              ],
+              "subtitle": "Click on 'Additional Settings' (or System Settings).",
+              "more": "In MIUI, HyperOS, and various Android skins, Developer options resides here."
+            },
+            {
+              "step": 6,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-24-40.jpg"
+              ],
+              "subtitle": "Scroll down and click on Developer options.",
+              "more": "Developer options grants access to Android's internal debugging toggles."
+            },
+            {
+              "step": 7,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-25-25.jpg"
+              ],
+              "subtitle": "Keep USB debugging (Security settings) ON, turn Wireless debugging ON, and tap to enter.",
+              "more": "Why USB debugging (Security settings) is required: In Xiaomi/HyperOS, security settings must be enabled to allow automated permission and policy changes without a physical USB cable. Wireless debugging allows the device to communicate with its internal adb service locally."
+            },
+            {
+              "step": 8,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-25-55.jpg"
+              ],
+              "subtitle": "Allow Wi-Fi. If you do not have Wi-Fi, connect to another phone's hotspot temporarily.",
+              "more": "Android OS requires an active network interface (Wi-Fi or Hotspot) to initialize the loopback debugging socket. Once paired, Shizuku operates entirely offline and consumes zero mobile data."
+            },
+            {
+              "step": 9,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-26-32.jpg"
+              ],
+              "subtitle": "Click on 'Pair with pairing code'.",
+              "more": "This generates a unique one-time 6-digit cryptographic pairing code."
+            },
+            {
+              "step": 10,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-27-03.jpg"
+              ],
+              "subtitle": "You will see the Wi-Fi pairing code and IP/Port on screen.",
+              "more": "Keep this dialog open while you input the code into the Shizuku notification."
+            },
+            {
+              "step": 11,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-27-45.jpg"
+              ],
+              "subtitle": "Type the 6-digit code into the notification bar and tap Send.",
+              "more": "Sending the code authenticates Shizuku with Android OS and finishes pairing."
+            },
+            {
+              "step": 12,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-28-07.jpg"
+              ],
+              "subtitle": "Open Shizuku and tap on the 'Start' button.",
+              "more": "This starts Shizuku's local background bridge service."
+            },
+            {
+              "step": 13,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-28-37.jpg"
+              ],
+              "subtitle": "After terminal execution, you will see 'Shizuku is running'.",
+              "more": "Seeing 'Shizuku is running' confirms high-privilege access is active. DayAura can now safely configure Device Owner."
+            },
+            {
+              "step": 14,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-29-01.jpg"
+              ],
+              "subtitle": "Open DayAura, go to Settings, and tap on 'Locked In'.",
+              "more": "This enters DayAura's Hardcore Self-Control and Protection hub."
+            },
+            {
+              "step": 15,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-29-24.jpg"
+              ],
+              "subtitle": "Grant the 'Usage Access' permission.",
+              "more": "What is Usage Access and why it is needed: Android isolates foreground app detection. Usage Access allows DayAura to detect when a quota-exhausted or blocked app is launched. Privacy analysis: DayAura only reads package identifiers (e.g., com.facebook.katana), NEVER chats, personal files, or passwords. 100% private."
+            },
+            {
+              "step": 16,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-30-06.jpg"
+              ],
+              "subtitle": "Activate DayAura Browser Guard.",
+              "more": "What is Browser Guard and why it is needed: Browser Guard is an accessibility shield that monitors browser URL bars to immediately block adult, gambling, and addictive domains. Privacy analysis: It only compares URLs against a local blacklist and never stores or sends your browsing history."
+            },
+            {
+              "step": 17,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-30-21.jpg"
+              ],
+              "subtitle": "Click on 'Downloaded apps' in Accessibility settings.",
+              "more": "Navigate into the downloaded accessibility services list."
+            },
+            {
+              "step": 18,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-30-44.jpg"
+              ],
+              "subtitle": "Tap on 'DayAura Browser Guard'.",
+              "more": "Open the DayAura Browser Guard configuration screen."
+            },
+            {
+              "step": 19,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-30-57.jpg"
+              ],
+              "subtitle": "Turn ON DayAura Browser Guard.",
+              "more": "Turning this toggle ON activates real-time URL inspection and blocking."
+            },
+            {
+              "step": 20,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-31-42.jpg"
+              ],
+              "subtitle": "Activate DayAura in Device Admin, enable Auto-start, and set Battery to 'No restrictions'.",
+              "more": "Why Device Admin is needed: Device Admin prevents anyone from uninstalling DayAura during focus locks. Auto-start and 'No restrictions' ensure OEM battery killers never kill DayAura's protection daemon. Privacy analysis: It does not access private files or photos."
+            },
+            {
+              "step": 21,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-32-40.jpg"
+              ],
+              "subtitle": "Tap the 'Active Device Owner' button.",
+              "more": "This initiates the Device Owner binding via Shizuku."
+            },
+            {
+              "step": 22,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_20-32-56.jpg"
+              ],
+              "subtitle": "Select 'Allow all the time' for Shizuku authorization.",
+              "more": "Authorizes DayAura to communicate with Shizuku without recurring permission dialogs."
+            },
+            {
+              "step": 23,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_22-43-25.jpg"
+              ],
+              "subtitle": "Clicking Active Device Owner shows accounts prompt. Tap 'Open Accounts Settings'.",
+              "more": "Android OS strictly enforces that Device Owner can only be bound when zero user accounts exist."
+            },
+            {
+              "step": 24,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_22-52-37.jpg"
+              ],
+              "subtitle": "Temporarily remove/log out all accounts from Settings.",
+              "more": "Why all accounts must be logged out: Android OS enterprise rules require zero registered accounts during initial Device Owner provisioning. If not removed, Android rejects the command.\nCan you log back in while Locked In is running? YES! Immediately after Device Owner activates, you can re-login to all your Google, Telegram, and social accounts normally.\nCan DayAura read your passwords or account data? ABSOLUTELY NOT! Android enforces strict application sandboxing. DayAura only controls package suspension policies; it has ZERO ability to read keystrokes, passwords, or personal account communications. 100% secure."
+            },
+            {
+              "step": 25,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_22-55-59.jpg"
+              ],
+              "subtitle": "Once all accounts are removed, press 'Active Device Owner' again.",
+              "more": "Android OS will now bind DayAura as Device Owner without errors."
+            },
+            {
+              "step": 26,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_22-57-34.jpg"
+              ],
+              "subtitle": "You will see that Device Owner is successfully activated.",
+              "more": "Your device is now armed with uncompromised hardcore self-control capabilities."
+            },
+            {
+              "step": 27,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_22-58-23.jpg"
+              ],
+              "subtitle": "Click on 'Apps & Sites'.",
+              "more": "Configure your app limits and website blocking policies."
+            },
+            {
+              "step": 28,
+              "images": [
+                "assets/screenshots/photo_2_2026-11-20_23-02-16.jpg",
+                "assets/screenshots/photo_1_2026-11-20_23-02-16.jpg"
+              ],
+              "subtitle": "Set which apps to block completely or assign daily usage quotas (e.g. 15 minutes).",
+              "more": "This step has 2 images (swipe left/right to view the second screenshot). Tap any image to zoom full-screen. Configure daily quota limits or complete blocking."
+            },
+            {
+              "step": 29,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_23-07-32.jpg"
+              ],
+              "subtitle": "Tap 'Websites' and block addictive or explicit domains.",
+              "more": "Add addictive domains to enforce immediate browser-level blocking."
+            },
+            {
+              "step": 30,
+              "images": [
+                "assets/screenshots/photo_2026-11-20_23-12-32.jpg"
+              ],
+              "subtitle": "Tap 'Time Lock' and specify how long you want to lock yourself in.",
+              "more": "Set your target lock duration according to your focus commitment."
+            },
+            {
+              "step": 31,
+              "images": [
+                "assets/screenshots/photo_1_2026-11-20_23-16-43.jpg",
+                "assets/screenshots/photo_2_2026-11-20_23-16-43.jpg"
+              ],
+              "subtitle": "Activate Locked In by tapping 'Yes, Lock Me In'.",
+              "more": "Tapping this triggers the celebratory confirmation: 'Congratulation 🥳, You are Locked In. Stay focused, Stay calm. and remember \"you are the king of your own eyes.\"'.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
