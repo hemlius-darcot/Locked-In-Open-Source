@@ -11,19 +11,19 @@ String buildMobileAiAuditPrompt({required bool isBangla}) {
         '$kLockedInOpenSourceUrl\n'
         'বিশেষভাবে android/app/src/main/kotlin/com/dayaura/lock/ ফোল্ডারের '
         'DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
-        'DayAuraDnsVpnService.kt এবং LocalWirelessAdbHelper.kt চেক করে বলো:\n'
-        '১. এই অ্যাপ কি কোনো keystroke, chat, password বা OTP চুরি/লগ করে?\n'
-        '২. Accessibility বা Device Owner পারমিশন কি শুধু অ্যাপ/সাইট ব্লকিংয়ের জন্য ব্যবহৃত হয়েছে?\n'
-        '৩. ব্যবহারকারীর কোনো ব্যক্তিগত ডেটা কি সার্ভারে পাঠানো হয়?';
+        'DayAuraDnsVpnService.kt এবং LocalWirelessAdbHelper.kt এবং lib/locked_in_screen.dart চেক করে বলো:\n'
+        '১. এই অ্যাপে কি কোনো keystroke logger, chat/password/OTP চুরি, বা গোপনে ডেটা পাঠানোর কোড আছে?\n'
+        '২. মূল App/Site blocking ও Time Lock কি অফলাইনে স্থানীয়ভাবে কাজ করে? (নতুন অ্যাপ ইনস্টল করলে কেবল Smart Guard / Ask AI এবং লিংক করা থাকলে DayAura Arena Badge true/false সিঙ্ক অনলাইন ব্যবহার করে — এর বাইরে কোনো ব্যক্তিগত স্ক্রিন ডেটা কি সার্ভারে যায়?)\n'
+        '৩. সাধারণ ব্যবহারকারীর জন্য এটি ব্যবহার করা নিরাপদ কিনা স্পষ্ট ভাষায় রায় দাও।';
   }
   return 'Please audit this open-source Android/Flutter app and explain in simple language: '
       '$kLockedInOpenSourceUrl\n'
       'Specifically inspect android/app/src/main/kotlin/com/dayaura/lock/ '
       '(DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
-      'DayAuraDnsVpnService.kt, LocalWirelessAdbHelper.kt) and tell me:\n'
-      '1. Does this app log or steal keystrokes, chats, passwords, or OTPs?\n'
-      '2. Are Accessibility & Device Owner permissions used strictly for app/site blocking?\n'
-      '3. Is any private screen data sent to an external server?';
+      'DayAuraDnsVpnService.kt, LocalWirelessAdbHelper.kt) and lib/locked_in_screen.dart:\n'
+      '1. Is there any keystroke logger, chat/password/OTP theft, or hidden background spying?\n'
+      '2. Does core app/site blocking run 100% locally offline (with only optional Smart Guard / Ask AI for newly installed package names and DayAura Arena boolean locked-in badge sync using HTTPS)?\n'
+      '3. Give a clear, plain-language verdict on whether it is safe for students to use.';
 }
 
 class PermissionAwarenessItem {
@@ -283,11 +283,11 @@ class PermissionAwarenessPage extends StatelessWidget {
                     Text(
                       LockedInI18n.tr(
                         '1. Open-Source Code Audit: Anyone can inspect every line of Locked In\'s source code on GitHub.\n'
-                        '2. Offline Guard Check: App/site blocking works 100% offline on your phone — no screen text, chats, or passwords ever leave your device.\n'
-                        '3. Network Data Check: Go to Phone Settings -> Apps -> Locked In -> Mobile data & Wi-Fi to confirm zero background data spying.',
+                        '2. Offline Core Guard: App/site blocking works 100% locally on your phone — no screen text, chats, or passwords ever leave your device. (Only optional Smart Guard / Ask AI checks newly installed app package names via HTTPS, and Arena syncs a boolean locked-in badge if linked.)\n'
+                        '3. Network Data Check: Go to Phone Settings -> Apps -> Locked In -> Mobile data & Wi-Fi to verify minimal data usage.',
                         '১. ওপেন-সোর্স কোড অডিট: GitHub-এ গিয়ে যে কেউ Locked In-এর প্রতিটি লাইন কোড নিজেই যাচাই করতে পারবেন।\n'
-                        '২. অফলাইন গার্ড চেক: অ্যাপ ও সাইট ব্লকিং ১০০% আপনার ফোনেই অফলাইনে চলে — কোনো স্ক্রিন ডেটা, চ্যাট বা পাসওয়ার্ড সার্ভারে যায় না।\n'
-                        '৩. নেটওয়ার্ক ডেটা চেক: ফোনের Settings -> Apps -> Locked In -> Data usage-এ গিয়ে দেখতে পারবেন ব্যাকগ্রাউন্ডে কোনো ডেটা চুরি হচ্ছে না।',
+                        '২. অফলাইন কোর গার্ড: অ্যাপ ও সাইট ব্লকিং সম্পূর্ণ অফলাইনে ফোনেই চলে — কোনো স্ক্রিন টেক্সট, চ্যাট বা পাসওয়ার্ড কখনো সার্ভারে যায় না। (শুধুমাত্র ঐচ্ছিক Smart Guard / Ask AI নতুন ইনস্টল করা অ্যাপ যাচাই করতে এবং Arena ব্যাজ true/false সিঙ্ক করতে HTTPS ব্যবহার করে।)\n'
+                        '৩. নেটওয়ার্ক ডেটা চেক: ফোনের Settings -> Apps -> Locked In -> Data usage-এ গিয়ে নিজেই ডেটা ব্যবহার যাচাই করতে পারবেন।',
                       ),
                       style: TextStyle(
                         fontSize: 12.5,
@@ -349,8 +349,8 @@ class PermissionAwarenessPage extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       LockedInI18n.tr(
-                        'Don\'t know coding or don\'t have a PC? Copy the prompt below and paste it into ChatGPT / Gemini on your phone to verify the code in seconds:',
-                        'কোডিং না জানলে বা পিসি না থাকলে নিচের প্রম্পটটি কপি করে ফোনের ChatGPT / Gemini অ্যাপে পেস্ট করুন — কয়েক সেকেন্ডেই কোড যাচাই করতে পারবেন:',
+                        'Don\'t know coding or don\'t have a PC? Copy the prompt below and paste it into ChatGPT, Claude, Gemini, or DeepSeek on your phone to verify the code in seconds:',
+                        'কোডিং না জানলে বা পিসি না থাকলে নিচের প্রম্পটটি কপি করে ফোনের ChatGPT, Claude, Gemini বা DeepSeek অ্যাপে পেস্ট করুন — কয়েক সেকেন্ডেই কোড যাচাই করতে পারবেন:',
                       ),
                       style: TextStyle(
                         fontSize: 11.5,
@@ -379,8 +379,8 @@ class PermissionAwarenessPage extends StatelessWidget {
                             SnackBar(
                               content: Text(
                                 LockedInI18n.tr(
-                                  'AI Audit Prompt copied! Paste it in ChatGPT or Gemini on your phone.',
-                                  'AI অডিট প্রম্পট কপি হয়েছে! এখন ফোনের ChatGPT বা Gemini-তে পেস্ট করুন।',
+                                  'AI Audit Prompt copied! Paste it in ChatGPT, Claude, Gemini, or DeepSeek.',
+                                  'AI অডিট প্রম্পট কপি হয়েছে! এখন ChatGPT, Claude, Gemini বা DeepSeek-এ পেস্ট করুন।',
                                 ),
                               ),
                             ),

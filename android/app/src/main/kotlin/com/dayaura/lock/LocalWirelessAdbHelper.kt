@@ -757,17 +757,6 @@ object LocalWirelessAdbHelper {
                 )
             }
 
-            if (autoRemoveSecondaryUsers) {
-                val usersOut = runShellCommand(adb, "pm list users")
-                val regex = Regex("""UserInfo\{(\d+):""")
-                for (match in regex.findAll(usersOut)) {
-                    val uid = match.groupValues[1].toIntOrNull() ?: continue
-                    if (uid != 0) {
-                        runShellCommand(adb, "pm remove-user $uid")
-                    }
-                }
-            }
-
             var output = ""
             var isOwnerNow = false
             for (attempt in 1..6) {

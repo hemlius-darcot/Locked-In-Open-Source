@@ -340,18 +340,15 @@ class _HardcoreSetupPageState extends State<HardcoreSetupPage>
                             ],
                             if (_needsUserRemoval) ...[
                               const SizedBox(height: 8),
-                              ElevatedButton.icon(
-                                onPressed: _isStarting
-                                    ? null
-                                    : () => _handleStartAndActivate(
-                                          autoRemoveSecondaryUsers: true,
-                                        ),
-                                icon: const Icon(Icons.cleaning_services_rounded, size: 16),
-                                label: Text(
-                                  LockedInI18n.tr(
-                                    'Auto-Remove Secondary Users & Retry',
-                                    'সেকেন্ডারি ইউজার মুছে আবার চেষ্টা করুন',
-                                  ),
+                              Text(
+                                LockedInI18n.tr(
+                                  'Please remove Dual Apps / Secondary Users manually in Phone Settings -> Apps -> Dual Apps, then tap Start & Activate again.',
+                                  'অনুগ্রহ করে ফোনের Settings -> Apps -> Dual Apps থেকে Dual App / Secondary User ম্যানুয়ালি মুছে আবার Start & Activate চাপুন।',
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.orangeAccent,
                                 ),
                               ),
                             ],

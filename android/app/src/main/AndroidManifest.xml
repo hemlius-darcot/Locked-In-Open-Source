@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
-    <application android:usesCleartextTraffic="true"
+    <application
         android:label="Locked In"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
