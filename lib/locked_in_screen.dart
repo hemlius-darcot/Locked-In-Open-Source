@@ -1883,33 +1883,6 @@ class _LockedInScreenState extends State<LockedInScreen>
                     height: 1.4,
                   ),
                 ),
-                Divider(
-                  height: 16,
-                  color: theme.brightness == Brightness.dark ? Colors.white24 : Colors.black12,
-                ),
-                Text(
-                  LockedInI18n.tr(
-                    'Mandatory Pre-Activation Checklist:\n'
-                    '1. Background Protection: Lock the app in Recent Apps (Padlock 🔒) so your phone cleaner never kills it.\n'
-                    '2. All Brands: Set Battery Optimization to "Unrestricted" / "No Restrictions".\n'
-                    '3. Anti-Deactivation: If Device Admin deactivation is attempted during Time Lock, the screen instantly locks.\n'
-                    '4. Hardcore Device Owner (Optional): Built-in Wireless Debugging setup is available below.\n'
-                    '5. Single Browser Security: Only Google Chrome is permitted; all other browsers can be blocked in 1 tap.',
-                    'লক চালুর আগে আবশ্যিক চেকলিস্ট:\n'
-                    '১. ব্যাকগ্রাউন্ড সুরক্ষা: Recent Apps-এ Locked In লক (🔒) করে রাখুন যেন ফোন ক্লিনার অ্যাপটি বন্ধ না করে।\n'
-                    '২. সব ব্র্যান্ড: Battery Optimization-কে "Unrestricted" / "No Restrictions" সেট করুন।\n'
-                    '৩. অ্যান্টি-ডিএক্টিভেশন: Time Lock চলাকালীন Device Admin বন্ধ করার চেষ্টা করলে স্ক্রিন সাথে সাথে লক হয়ে যাবে।\n'
-                    '৪. Hardcore Device Owner (ঐচ্ছিক): নিচে বিল্ট-ইন Wireless Debugging সেটআপ অপশন রয়েছে।\n'
-                    '৫. ব্রাউজার সুরক্ষা: শুধুমাত্র Google Chrome অনুমোদিত; বাকি সব ব্রাউজার ১ ট্যাপেই ব্লক করা যায়।',
-                  ),
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: theme.brightness == Brightness.dark
-                        ? Colors.white70
-                        : const Color(0xFF334155),
-                    height: 1.4,
-                  ),
-                ),
                 const SizedBox(height: 8),
                 Align(
                   alignment: Alignment.centerRight,

@@ -5,6 +5,27 @@ import 'locked_in_i18n.dart';
 const String kLockedInOpenSourceUrl =
     'https://github.com/hemlius-darcot/Locked-In-Open-Source';
 
+String buildMobileAiAuditPrompt({required bool isBangla}) {
+  if (isBangla) {
+    return 'এই ওপেন-সোর্স Android/Flutter অ্যাপটির সিকিউরিটি অডিট করে সহজ বাংলায় বলো: '
+        '$kLockedInOpenSourceUrl\n'
+        'বিশেষভাবে android/app/src/main/kotlin/com/dayaura/lock/ ফোল্ডারের '
+        'DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
+        'DayAuraDnsVpnService.kt এবং LocalWirelessAdbHelper.kt চেক করে বলো:\n'
+        '১. এই অ্যাপ কি কোনো keystroke, chat, password বা OTP চুরি/লগ করে?\n'
+        '২. Accessibility বা Device Owner পারমিশন কি শুধু অ্যাপ/সাইট ব্লকিংয়ের জন্য ব্যবহৃত হয়েছে?\n'
+        '৩. ব্যবহারকারীর কোনো ব্যক্তিগত ডেটা কি সার্ভারে পাঠানো হয়?';
+  }
+  return 'Please audit this open-source Android/Flutter app and explain in simple language: '
+      '$kLockedInOpenSourceUrl\n'
+      'Specifically inspect android/app/src/main/kotlin/com/dayaura/lock/ '
+      '(DayAuraAccessibilityService.kt, DayAuraDeviceAdminReceiver.kt, '
+      'DayAuraDnsVpnService.kt, LocalWirelessAdbHelper.kt) and tell me:\n'
+      '1. Does this app log or steal keystrokes, chats, passwords, or OTPs?\n'
+      '2. Are Accessibility & Device Owner permissions used strictly for app/site blocking?\n'
+      '3. Is any private screen data sent to an external server?';
+}
+
 class PermissionAwarenessItem {
   final String id;
   final IconData icon;
@@ -323,6 +344,56 @@ class PermissionAwarenessPage extends StatelessWidget {
                             },
                           ),
                         ],
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      LockedInI18n.tr(
+                        'Don\'t know coding or don\'t have a PC? Copy the prompt below and paste it into ChatGPT / Gemini on your phone to verify the code in seconds:',
+                        'কোডিং না জানলে বা পিসি না থাকলে নিচের প্রম্পটটি কপি করে ফোনের ChatGPT / Gemini অ্যাপে পেস্ট করুন — কয়েক সেকেন্ডেই কোড যাচাই করতে পারবেন:',
+                      ),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: theme.colorScheme.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        key: const ValueKey('copy_ai_audit_prompt_btn'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF20B77A),
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        onPressed: () {
+                          final prompt = buildMobileAiAuditPrompt(
+                            isBangla: LockedInI18n.isBn,
+                          );
+                          Clipboard.setData(ClipboardData(text: prompt));
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                LockedInI18n.tr(
+                                  'AI Audit Prompt copied! Paste it in ChatGPT or Gemini on your phone.',
+                                  'AI অডিট প্রম্পট কপি হয়েছে! এখন ফোনের ChatGPT বা Gemini-তে পেস্ট করুন।',
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.auto_awesome_rounded, size: 17),
+                        label: Text(
+                          LockedInI18n.tr(
+                            'Copy AI Security Audit Prompt',
+                            'AI সিকিউরিটি অডিট প্রম্পট কপি করুন',
+                          ),
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
+                        ),
                       ),
                     ),
                   ],

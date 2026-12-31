@@ -593,6 +593,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(kLockedInOpenSourceUrl), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy_ai_audit_prompt_btn')), findsOneWidget);
       await tester.scrollUntilVisible(
         find.textContaining('1. Screen Overlay'),
         200,
