@@ -297,9 +297,9 @@ class _LockedInScreenState extends State<LockedInScreen>
         }
         _blockedWebsites
             .addAll(List<String>.from(siteData['websites'] as List? ?? []));
-        _blockAdult = siteData['blockAdult'] as bool? ?? true;
-        _blockGambling = siteData['blockGambling'] as bool? ?? true;
-        _forceSafeSearch = siteData['forceSafeSearch'] as bool? ?? true;
+        _blockAdult = true;
+        _blockGambling = true;
+        _forceSafeSearch = true;
         _lockedInMode = config['mode'] as String? ?? 'none';
         _lockedInUntilEpoch = config['untilEpoch'] as int? ?? 0;
         if (_isTimeLock) {
@@ -314,15 +314,23 @@ class _LockedInScreenState extends State<LockedInScreen>
   }
 
   Future<void> _saveAppsAndWebsites({bool showMessage = true}) async {
+    final otherBrowsers = _commonAppPresets['Other Browsers'] ?? const <String>[];
+    for (final pkg in otherBrowsers) {
+      _selectedPackages.add(pkg);
+      _appDailyLimits.putIfAbsent(pkg, () => 0);
+    }
+    _blockAdult = true;
+    _blockGambling = true;
+    _forceSafeSearch = true;
     await DistractionService.instance
         .saveDistractingApps(_selectedPackages.toList());
     await DistractionService.instance
         .saveAppDailyLimits(_appDailyLimits);
     await DistractionService.instance.saveBlockedWebsites(
       _blockedWebsites.toList(),
-      blockAdult: _blockAdult,
-      blockGambling: _blockGambling,
-      forceSafeSearch: _forceSafeSearch,
+      blockAdult: true,
+      blockGambling: true,
+      forceSafeSearch: true,
     );
     if (showMessage && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -2726,16 +2734,30 @@ class _LockedInScreenState extends State<LockedInScreen>
             child: Row(
               children: _commonAppPresets.entries.map((entry) {
                 final pkgs = entry.value;
-                final isSelected =
+                final isPermanentPreset = entry.key == 'Other Browsers';
+                final isSelected = isPermanentPreset ||
                     pkgs.every((p) => _selectedPackages.contains(p));
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
                     selected: isSelected,
                     label: Text(entry.key),
-                    avatar:
-                        isSelected ? const Icon(Icons.check_rounded, size: 16) : null,
-                    onSelected: (selected) async {
+                    avatar: isPermanentPreset
+                        ? const Icon(Icons.lock_rounded, size: 15)
+                        : (isSelected
+                            ? const Icon(Icons.check_rounded, size: 16)
+                            : null),
+                    onSelected: isPermanentPreset
+                        ? (_) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Other Browsers are permanently blocked so only Google Chrome with SafeSearch can be used.',
+                                ),
+                              ),
+                            );
+                          }
+                        : (selected) async {
                       if (_isTimeLock && isSelected && !selected) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
@@ -3324,30 +3346,21 @@ class _LockedInScreenState extends State<LockedInScreen>
       controller: scrollController,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       children: [
-        // 0. Enforced SafeSearch Shield Card
+        // 0. Enforced SafeSearch Shield Card (Permanent)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: _forceSafeSearch
-                ? const Color(0xFF20B77A).withValues(alpha: 0.1)
-                : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            color: const Color(0xFF20B77A).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: _forceSafeSearch
-                  ? const Color(0xFF20B77A).withValues(alpha: 0.4)
-                  : theme.dividerColor.withValues(alpha: 0.4),
+              color: const Color(0xFF20B77A).withValues(alpha: 0.4),
             ),
           ),
-          child: SwitchListTile(
+          child: ListTile(
             contentPadding: EdgeInsets.zero,
-            secondary: CircleAvatar(
-              backgroundColor: _forceSafeSearch
-                  ? const Color(0x3320B77A)
-                  : theme.colorScheme.surfaceContainerHighest,
-              child: Icon(
-                Icons.search_rounded,
-                color: _forceSafeSearch ? const Color(0xFF20B77A) : Colors.grey,
-              ),
+            leading: const CircleAvatar(
+              backgroundColor: Color(0x3320B77A),
+              child: Icon(Icons.search_rounded, color: Color(0xFF20B77A)),
             ),
             title: const Text(
               '🔍 Enforced SafeSearch (All Browsers)',
@@ -3357,42 +3370,41 @@ class _LockedInScreenState extends State<LockedInScreen>
               'Forces Google, Bing, and YouTube SafeSearch permanently locked on at network level across Chrome, Mi Browser & incognito. Explicit results are filtered out.',
               style: TextStyle(fontSize: 11, color: Colors.grey),
             ),
-            value: _forceSafeSearch,
-            onChanged: _isTimeLock
-                ? null
-                : (val) {
-                    setState(() => _forceSafeSearch = val);
-                    _saveAppsAndWebsites(showMessage: false);
-                  },
+            trailing: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFF20B77A).withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                LockedInI18n.tr('PERMANENT', 'স্থায়ী'),
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF20B77A),
+                ),
+              ),
+            ),
           ),
         ),
 
         const SizedBox(height: 10),
 
-        // 1. Adult Protection Shield Card
+        // 1. Adult Protection Shield Card (Permanent)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: _blockAdult
-                ? const Color(0xFFE53935).withValues(alpha: 0.1)
-                : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            color: const Color(0xFFE53935).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: _blockAdult
-                  ? const Color(0xFFE53935).withValues(alpha: 0.4)
-                  : theme.dividerColor.withValues(alpha: 0.4),
+              color: const Color(0xFFE53935).withValues(alpha: 0.4),
             ),
           ),
-          child: SwitchListTile(
+          child: ListTile(
             contentPadding: EdgeInsets.zero,
-            secondary: CircleAvatar(
-              backgroundColor: _blockAdult
-                  ? const Color(0x33E53935)
-                  : theme.colorScheme.surfaceContainerHighest,
-              child: Icon(
-                Icons.shield_rounded,
-                color: _blockAdult ? const Color(0xFFE53935) : Colors.grey,
-              ),
+            leading: const CircleAvatar(
+              backgroundColor: Color(0x33E53935),
+              child: Icon(Icons.shield_rounded, color: Color(0xFFE53935)),
             ),
             title: const Text(
               '🔞 Adult & 18+ Protection Shield',
@@ -3402,42 +3414,41 @@ class _LockedInScreenState extends State<LockedInScreen>
               'DNS firewall & native engine automatically blocks 15,000+ porn and explicit domains across all browsers.',
               style: TextStyle(fontSize: 11, color: Colors.grey),
             ),
-            value: _blockAdult,
-            onChanged: _isTimeLock
-                ? null
-                : (val) {
-                    setState(() => _blockAdult = val);
-                    _saveAppsAndWebsites(showMessage: false);
-                  },
+            trailing: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE53935).withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                LockedInI18n.tr('PERMANENT', 'স্থায়ী'),
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFFE53935),
+                ),
+              ),
+            ),
           ),
         ),
 
         const SizedBox(height: 10),
 
-        // 2. Casino & Gambling Shield Card
+        // 2. Casino & Gambling Shield Card (Permanent)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: _blockGambling
-                ? const Color(0xFFFFA000).withValues(alpha: 0.1)
-                : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            color: const Color(0xFFFFA000).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: _blockGambling
-                  ? const Color(0xFFFFA000).withValues(alpha: 0.4)
-                  : theme.dividerColor.withValues(alpha: 0.4),
+              color: const Color(0xFFFFA000).withValues(alpha: 0.4),
             ),
           ),
-          child: SwitchListTile(
+          child: ListTile(
             contentPadding: EdgeInsets.zero,
-            secondary: CircleAvatar(
-              backgroundColor: _blockGambling
-                  ? const Color(0x33FFA000)
-                  : theme.colorScheme.surfaceContainerHighest,
-              child: Icon(
-                Icons.casino_rounded,
-                color: _blockGambling ? const Color(0xFFFFA000) : Colors.grey,
-              ),
+            leading: const CircleAvatar(
+              backgroundColor: Color(0x33FFA000),
+              child: Icon(Icons.casino_rounded, color: Color(0xFFFFA000)),
             ),
             title: const Text(
               '🎰 Casino & Betting Protection Shield',
@@ -3447,13 +3458,21 @@ class _LockedInScreenState extends State<LockedInScreen>
               'Blocks 1xBet, Bet365, Babu88, online casinos, betting platforms and gambling keywords.',
               style: TextStyle(fontSize: 11, color: Colors.grey),
             ),
-            value: _blockGambling,
-            onChanged: _isTimeLock
-                ? null
-                : (val) {
-                    setState(() => _blockGambling = val);
-                    _saveAppsAndWebsites(showMessage: false);
-                  },
+            trailing: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFA000).withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                LockedInI18n.tr('PERMANENT', 'স্থায়ী'),
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFFFFA000),
+                ),
+              ),
+            ),
           ),
         ),
 

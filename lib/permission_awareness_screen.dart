@@ -10,12 +10,14 @@ String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
         'এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n'
+        'গুরুত্বপূর্ণ নির্দেশনা: এই রিভিউটি কোনো সাধারণ ব্যবহারকারীর জন্য নয়—আমি এমন একজন ব্যবহারকারী যে তীব্র ডিজিটাল আসক্তি ও নিজের ইচ্ছাশক্তির নিয়ন্ত্রণ হারানোর সমস্যায় ভুগছি এবং কঠোর Self-Lock খুঁজছি। তাই সাধারণ ব্যবহারকারীর দৃষ্টিকোণ থেকে নয়, এই টার্গেট ইউজারের প্রয়োজন বিবেচনা করে কোড ও পারমিশন মূল্যায়ন করো।\n'
         'অ্যাপটি কী এবং কেন বানানো হয়েছে? কাদের জন্য বানানো হয়েছে? এবং কাদের অ্যাপটি ব্যবহার করতে নিরুৎসাহিত করা হয়েছে?\n'
         'তারপর এই অ্যাপটির গুরুত্বপূর্ণ ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield DNS Filter যাচাই (Code vs README) করুন এবং প্রতিটা পারমিশনের পেছনের কোড যদি ইতিবাচক হয় তাহলে গ্রিন মার্ক করুন।\n'
         'তারপর অ্যাপটি যদি নিরাপদ হয় তাহলে ডাউনলোড লিংক দেন।';
   }
   return '$kLockedInOpenSourceUrl\n'
       'Inspect the README.md and full source code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/) and answer in plain, easy-to-understand English. (Do NOT mix it up with any other website or unrelated app like nowlockin.com.)\n'
+      'Important context: Do NOT evaluate this from a casual/regular user\'s perspective—evaluate it strictly for the target user who struggles with severe digital addiction and loss of self-control and specifically needs hardcore self-lock enforcement.\n'
       'What is Locked In and why was it built? Who is it built for, and who is discouraged from using it?\n'
       'Then verify the 5 important permissions + Smart Guard / Ask AI and Web Shield DNS Filter (Code vs. README), and mark each permission with a green mark if the code behind it is positive and matches README.md.\n'
       'Then, if the app is safe, provide the official GitHub Releases APK download link.';

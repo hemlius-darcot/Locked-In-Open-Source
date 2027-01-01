@@ -8,8 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:routine_app/community/account_vault_service.dart';
 import 'package:routine_app/community/community_profile_service.dart';
 import 'package:routine_app/main.dart';
-import 'package:routine_app/paper/paper_launcher.dart';
-import 'package:routine_app/paper/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -100,7 +98,7 @@ void main() {
       expect(find.text('Locked In'), findsOneWidget);
       expect(find.text('Connect Your DayAura Account'), findsOneWidget);
       expect(find.text('Login with DayAura Backup File'), findsOneWidget);
-      expect(find.text('Read Locked In Paper & Setup Guide'), findsOneWidget);
+      expect(find.textContaining('Locked In Paper'), findsNothing);
     });
 
     test('Theme defaults cleanly to ThemeMode.system and persists custom choices', () async {
@@ -130,64 +128,6 @@ void main() {
           await tempDir.delete(recursive: true);
         }
       }
-    });
-
-    testWidgets('LockedInPaperPage shares exact live System/Light/Dark theme with Locked In app', (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      addTearDown(() async {
-        tester.binding.platformDispatcher.clearPlatformBrightnessTestValue();
-        await LockedInAccountService.instance.saveThemeMode(ThemeMode.system);
-      });
-
-      final service = LockedInAccountService.instance;
-      service.themeModeNotifier.value = ThemeMode.system;
-
-      tester.binding.platformDispatcher.platformBrightnessTestValue = Brightness.light;
-      await tester.pumpWidget(
-        MaterialApp(
-          themeMode: ThemeMode.system,
-          theme: ThemeData.light(),
-          darkTheme: ThemeData.dark(),
-          home: const LockedInPaperPage(),
-        ),
-      );
-      for (int i = 0; i < 20; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)),
-        );
-        await tester.pump();
-        if (find.text('What is Locked In?').evaluate().isNotEmpty) {
-          break;
-        }
-      }
-
-      expect(find.text('Locked In Paper'), findsWidgets);
-      expect(find.text('What is Locked In?'), findsOneWidget);
-
-      Scaffold scaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
-      expect(scaffold.backgroundColor, isNot(equals(const Color(0xFF111713))));
-
-      // Switching system brightness to dark updates Locked In Paper immediately
-      tester.binding.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
-      scaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
-      expect(scaffold.backgroundColor, equals(const Color(0xFF111713)));
-
-      // Custom user override to Light updates Locked In Paper even when platform is Dark
-      service.themeModeNotifier.value = ThemeMode.light;
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
-      scaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
-      expect(scaffold.backgroundColor, equals(const Color(0xFFFFFFFF)));
-
-      // Switching back to Dark updates ThemeData in LockedIn Paper identically
-      service.themeModeNotifier.value = ThemeMode.dark;
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
-      final paperScaffoldCtx = tester.element(find.byType(Scaffold).last);
-      expect(Theme.of(paperScaffoldCtx).brightness, equals(Brightness.dark));
-      expect(Theme.of(paperScaffoldCtx).scaffoldBackgroundColor, equals(AppTheme.darkBackground));
     });
 
     testWidgets('LockedInScreen renders Time Lock and Apps & Sites tabs with linked account', (tester) async {

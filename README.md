@@ -61,7 +61,7 @@ While the core Time Lock & blocking engine works offline, the following optional
 1. **Smart Install Guard & Ask AI (`lib/distraction_service.dart`):**
    - `verifyAndProcessInstalledApp()` runs only when Time Lock is active and a *new* app is installed, sending **only** `action: 'verify_app'`, `packageName`, and `appName` over HTTPS (no `Device ID`) to check if it is an educational app.
    - `_uploadApprovalRequestToServer()` sends `Device ID`, `packageName`, `appName`, and `approvalKey` (plus `userExplanation` if submitted) when creating or updating an approval request.
-   - `askAiForAppReview()` runs only when you explicitly tap `Ask AI`, sending your `userExplanation` appeal text, local reason, and local category over HTTPS for review. **Never** sends passwords, OTPs, chats, or screenshots.
+   - `askAiForAppReview()` runs only when you explicitly tap `Ask AI`, sending `requestKey`, `deviceId` (a randomly generated in-app Guard ID, **not** your hardware IMEI/serial), `phase` (`inspect` / `appeal`), `userExplanation`, `localReason`, and `localCategory` over HTTPS for review. **Never** sends passwords, OTPs, chats, or screenshots.
 2. **Web Shield DNS Filter & SafeSearch Enforcer (`DayAuraDnsVpnService.kt`):**
    - This is a **DNS-level Family Filter & SafeSearch Enforcer — NOT an encrypted privacy VPN (DoH/DoT)**.
    - It uses Android `VpnService` to inspect DNS queries locally on-device, sinkhole blocked/adult/gambling domains, and enforce SafeSearch.

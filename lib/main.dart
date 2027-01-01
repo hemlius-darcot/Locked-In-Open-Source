@@ -8,7 +8,6 @@ import 'community/account_vault_service.dart';
 import 'locked_in_account_service.dart';
 import 'locked_in_i18n.dart';
 import 'locked_in_screen.dart';
-import 'paper/paper_launcher.dart';
 
 export 'locked_in_account_service.dart';
 export 'locked_in_screen.dart';
@@ -474,29 +473,6 @@ class _LockedInBackupLoginScreenState extends State<LockedInBackupLoginScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Center(
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        foregroundColor: const Color(0xFF20B77A),
-                      ),
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const LockedInPaperPage(),
-                          ),
-                        );
-                      },
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text(
-                        'Read Locked In Paper & Setup Guide',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
