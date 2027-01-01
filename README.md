@@ -31,7 +31,9 @@ Locked In is my effort to build the strongest self-control blocker possible—**
 
 ## What Locked In Does
 
-- **Strict Time Lock & 2-Hour Commitment Grace Window:** During the first 2 hours of a Time Lock, an intentional Emergency Unlock PIN is shown so new users can test Locked In and decide whether to commit. After the 2-hour window, the lock cannot be exited until the timer finishes.
+- **Strict Time Lock & 2-Hour Decision Window:**
+  - I never want to force anyone to use Locked In. When you start a Time Lock, you get a **2-hour window** to get familiar with it and decide if you truly want to stay consistent—within those first 2 hours, an Emergency Unlock PIN is shown on screen so you can unlock freely if you change your mind.
+  - After 2 hours, the on-screen PIN is hidden and replaced with an **encrypted code** so you do not break your commitment in a weak moment—normally, you wait until your chosen timer finishes. However, nobody is ever trapped: if you change your mind after 2 hours or need to unlock early, you can message me with that encrypted code and I can generate an unlock PIN to help you unlock anytime.
 - **Adult & Gambling Site Blocking + SafeSearch:** Blocks adult/gambling domains and enforces SafeSearch (with `Other Browsers` permanently blocked so only Google Chrome is usable).
 - **YouTube Shorts & Distraction App Blocking:** Blocks YouTube Shorts and lets you either fully block distracting apps (`0m`) or enforce strict daily minute quotas.
 - **New App Smart Guard:** While locked, newly installed apps are verified so only educational/self-improvement apps are allowed immediately.
