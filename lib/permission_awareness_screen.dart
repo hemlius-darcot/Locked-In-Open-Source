@@ -8,34 +8,18 @@ const String kLockedInOpenSourceUrl =
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
-        'শুধু এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n\n'
-        '১. অ্যাপটি কী এবং কেন বানানো হয়েছে?\n'
-        'README.md পড়ে সহজ ভাষায় জানাও Locked In কী, কাদের জন্য তৈরি করা হয়েছে এবং সাধারণ মানুষের জন্য ডেভেলপার কেন এটি ইনস্টল করতে নিরুৎসাহিত করেছেন।\n\n'
-        '২. ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield VPN যাচাই (Code vs README):\n'
-        'প্রতিটি পারমিশন — (১) Screen Overlay, (২) Accessibility Service (extractAllText সহ), (৩) Device Admin (lockNow সহ), (৪) Battery Exemption (Watchdog/Guardian সহ), (৫) Device Owner (Hardcore Mode) এবং Smart Install Guard / Ask AI ও Web Shield DNS VPN (1.1.1.3 / CleanBrowsing) — আলাদাভাবে পরীক্ষা করে জানাও:\n'
-        '- অসৎ অ্যাপে এই পারমিশনের সাধারণ ঝুঁকি কী?\n'
-        '- এই রিপোজিটরির আসল কোড ও কমান্ড কি README.md-এর কথার সাথে ১০০% মিলে যায়?\n'
-        '- কোডে কি কোনো keylogger, password/OTP/চ্যাট চুরি, wipeData() বা গোপনে স্ক্রিন-টেক্সট সার্ভারে পাঠানোর প্রমাণ আছে?\n'
-        '- কোড যদি README-এর সাথে মেলে এবং ক্ষতিকর না হয়, তবে প্রতিটি আইটেমের পাশে স্পষ্ট ✅ গ্রীন মার্ক দিয়ে দেখাও।\n\n'
-        '৩. চূড়ান্ত সিদ্ধান্ত ও Play Store অ্যাপের সীমাবদ্ধতা:\n'
-        '- Google Play Store-এর সাধারণ ব্লকার অ্যাপগুলোর সীমাবদ্ধতা কী (যেমন Device Admin সহজেই বন্ধ করে আনইনস্টল করা যায় ও Play Protect হার্ডকোর ব্লক অনুমোদন করে না) এবং যাদের তীব্র ডিজিটাল আসক্তি রয়েছে তাদের জন্য Locked In কেমন হবে?\n'
-        '- সবগুলো কোড যাচাই শেষে পরিষ্কার সিদ্ধান্ত দাও: এই অ্যাপটি কি সাধারণ ও আসক্ত ব্যবহারকারীদের জন্য নিরাপদ?\n'
-        '- নিরাপদ হলে README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
+        'এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n\n'
+        '১. অ্যাপটি কী এবং কেন বানানো হয়েছে? কাদের জন্য বানানো হয়েছে এবং কাদের অ্যাপটি ব্যবহার করতে নিরুৎসাহিত করা হয়েছে?\n'
+        '২. এই অ্যাপটির গুরুত্বপূর্ণ ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield DNS Filter (Code vs README) যাচাই করো এবং প্রতিটি পারমিশনের পেছনের কোড যদি README-এর সাথে মিলে ও ইতিবাচক হয় তাহলে গ্রিন মার্ক (✅) দাও।\n'
+        '৩. অ্যাপটি কেন Google Play Store-এ নেই এবং GitHub থেকে APK ইনস্টল করলে Play Protect কেন সতর্কতা দেখাতে পারে তা সহজভাবে ব্যাখ্যা করো।\n'
+        '৪. সবশেষে অ্যাপটি নিরাপদ হলে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
   }
   return '$kLockedInOpenSourceUrl\n'
-      'Inspect ONLY the README.md and full source code in this GitHub repository (all files in android/app/src/main/kotlin/com/dayaura/lock/ and lib/). Do NOT mix it up with any other website or unrelated app like nowlockin.com. Answer in plain, easy-to-understand English:\n\n'
-      '1. What is Locked In & Why Was It Built?\n'
-      'Read README.md and explain what Locked In is, who it is built for, and why the developer actively discourages normal users with minimal self-control from installing it.\n\n'
-      '2. Verification of All 5 Permissions + Smart Guard / Ask AI & Web Shield VPN (Code vs. README):\n'
-      'For each item — (1) Screen Overlay, (2) Accessibility Service (including extractAllText), (3) Device Admin (including lockNow), (4) Battery Exemption (Watchdog/Guardian), (5) Device Owner (Hardcore Mode), plus Smart Install Guard / Ask AI and Web Shield DNS VPN (1.1.1.3 / CleanBrowsing) — check and report:\n'
-      '- What is the general danger if a malicious app holds this permission?\n'
-      '- Do the real code and commands in this repo match README.md 100%?\n'
-      '- Is there any keylogger, password/OTP/chat theft, wipeData(), or hidden upload of screen text?\n'
-      '- Mark each item with a clear ✅ green indicator if the code matches README.md and has no malicious behavior.\n\n'
-      '3. Final Verdict & Play Store Blocker Limitations:\n'
-      '- Explain the limitations of regular Google Play Store blocker apps (easy Device Admin deactivation/uninstall and Google Play Protect disallowing hardcore self-lock enforcement) and how suitable Locked In is for people struggling with severe digital addiction.\n'
-      '- After auditing all code, give a clear final verdict: Is this app safe for users?\n'
-      '- If safe, include the official GitHub Releases APK download link from README.md.';
+      'Inspect the README.md and source code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/) and answer in plain, easy-to-understand English. (Do NOT mix it up with any other website or unrelated app like nowlockin.com.)\n\n'
+      '1. What is Locked In, why was it built, who is it for, and who is discouraged from installing it?\n'
+      '2. Verify the 5 core permissions + Smart Guard / Ask AI and Web Shield DNS Filter (Code vs. README), and mark each item with a green ✅ if the actual code matches README.md and has no malicious behavior.\n'
+      '3. Explain clearly why this app is not on Google Play Store and why sideloading the APK from GitHub may show a standard Play Protect warning.\n'
+      '4. If the app is safe to use, include the official GitHub Releases APK download link.';
 }
 
 class PermissionAwarenessItem {

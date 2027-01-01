@@ -55,16 +55,21 @@ Core app/website blocking, daily usage quotas, and Time Lock enforcement run **l
 
 ### 2. Optional HTTPS Network Features (Not 100% Offline When Enabled)
 
-While the core Time Lock & blocking engine works offline, the following optional features use the internet transparently:
+While the core Time Lock & blocking engine works offline, the following optional features use the internet transparently. **(Note: 100% of the Android & Flutter client code is open-source in this repo so anyone can verify what data leaves the phone; only the server-side `dayaura-bot` Edge Function and Supabase keys are kept private in GitHub Secrets to prevent API abuse and lock-bypass tampering.)**
 
 1. **Smart Install Guard & Ask AI (`lib/distraction_service.dart`):**
-   - `verifyAndProcessInstalledApp()` and `_uploadApprovalRequestToServer()` run only when Time Lock is active and a *new* app is installed (sending only `packageName`, `appName`, `Device ID`, and approval key status over HTTPS to verify if it is an educational app).
-   - `askAiForAppReview()` runs only when you explicitly tap `Ask AI`, sending your `userExplanation` appeal text over HTTPS for review. **Never** sends passwords, OTPs, chats, or screenshots.
-2. **Web Shield DNS VPN (`DayAuraDnsVpnService.kt`):**
-   - Uses Android `VpnService` to inspect DNS requests **locally on-device** and sinkhole blocked/adult/gambling domains.
-   - For allowed/non-blocked domains, DNS queries are forwarded to trusted external family-safe DNS resolvers: **Cloudflare Family (`1.1.1.3`)** and **CleanBrowsing Family (`185.228.168.168`)** (plus Google/Bing/YouTube SafeSearch enforcement).
+   - `verifyAndProcessInstalledApp()` runs only when Time Lock is active and a *new* app is installed, sending **only** `action: 'verify_app'`, `packageName`, and `appName` over HTTPS (no `Device ID`) to check if it is an educational app.
+   - `_uploadApprovalRequestToServer()` sends `Device ID`, `packageName`, `appName`, and `approvalKey` (plus `userExplanation` if submitted) when creating or updating an approval request.
+   - `askAiForAppReview()` runs only when you explicitly tap `Ask AI`, sending your `userExplanation` appeal text, local reason, and local category over HTTPS for review. **Never** sends passwords, OTPs, chats, or screenshots.
+2. **Web Shield DNS Filter & SafeSearch Enforcer (`DayAuraDnsVpnService.kt`):**
+   - This is a **DNS-level Family Filter & SafeSearch Enforcer — NOT an encrypted privacy VPN (DoH/DoT)**.
+   - It uses Android `VpnService` to inspect DNS queries locally on-device, sinkhole blocked/adult/gambling domains, and enforce SafeSearch.
+   - For allowed domains, DNS queries are forwarded over standard **UDP Port 53** (`DatagramSocket`) to trusted external family-safe resolvers: **Cloudflare Family (`1.1.1.3`)**, **CleanBrowsing Family (`185.228.168.168`)**, and **OpenDNS FamilyShield (`208.67.222.123`)**.
 3. **DayAura Arena Badge Sync (if linked):**
    - Syncs only a boolean `is_locked_in` (`true`/`false`) badge to your DayAura Arena profile—zero private blocklists or task data are uploaded.
+
+### Note on Google Play Store & Play Protect
+- Android does **not** require disabling Play Protect to run Device Admin or Device Owner. However, because Google Play Store policies restrict consumer apps with hardcore anti-uninstall and Device Owner enforcement, Locked In is distributed via GitHub Releases rather than the Play Store—and sideloading an APK with Accessibility/Device Admin permissions from outside Google Play may trigger a standard Play Protect scan/warning.
 
 ---
 
