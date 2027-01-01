@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'community/horizontal_swipe_region.dart';
 import 'locked_in_i18n.dart';
 
 const String kLockedInOpenSourceUrl =
@@ -8,18 +9,16 @@ const String kLockedInOpenSourceUrl =
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
-        'এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n\n'
-        '১. অ্যাপটি কী এবং কেন বানানো হয়েছে? কাদের জন্য বানানো হয়েছে এবং কাদের অ্যাপটি ব্যবহার করতে নিরুৎসাহিত করা হয়েছে?\n'
-        '২. এই অ্যাপটির গুরুত্বপূর্ণ ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield DNS Filter (Code vs README) যাচাই করো এবং প্রতিটি পারমিশনের পেছনের কোড যদি README-এর সাথে মিলে ও ইতিবাচক হয় তাহলে গ্রিন মার্ক (✅) দাও।\n'
-        '৩. অ্যাপটি কেন Google Play Store-এ নেই এবং GitHub থেকে APK ইনস্টল করলে Play Protect কেন সতর্কতা দেখাতে পারে তা সহজভাবে ব্যাখ্যা করো।\n'
-        '৪. সবশেষে অ্যাপটি নিরাপদ হলে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
+        'এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n'
+        'অ্যাপটি কী এবং কেন বানানো হয়েছে? কাদের জন্য বানানো হয়েছে? এবং কাদের অ্যাপটি ব্যবহার করতে নিরুৎসাহিত করা হয়েছে?\n'
+        'তারপর এই অ্যাপটির গুরুত্বপূর্ণ ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield DNS Filter যাচাই (Code vs README) করুন এবং প্রতিটা পারমিশনের পেছনের কোড যদি ইতিবাচক হয় তাহলে গ্রিন মার্ক করুন।\n'
+        'তারপর অ্যাপটি যদি নিরাপদ হয় তাহলে ডাউনলোড লিংক দেন।';
   }
   return '$kLockedInOpenSourceUrl\n'
-      'Inspect the README.md and source code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/) and answer in plain, easy-to-understand English. (Do NOT mix it up with any other website or unrelated app like nowlockin.com.)\n\n'
-      '1. What is Locked In, why was it built, who is it for, and who is discouraged from installing it?\n'
-      '2. Verify the 5 core permissions + Smart Guard / Ask AI and Web Shield DNS Filter (Code vs. README), and mark each item with a green ✅ if the actual code matches README.md and has no malicious behavior.\n'
-      '3. Explain clearly why this app is not on Google Play Store and why sideloading the APK from GitHub may show a standard Play Protect warning.\n'
-      '4. If the app is safe to use, include the official GitHub Releases APK download link.';
+      'Inspect the README.md and full source code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/ and lib/) and answer in plain, easy-to-understand English. (Do NOT mix it up with any other website or unrelated app like nowlockin.com.)\n'
+      'What is Locked In and why was it built? Who is it built for, and who is discouraged from using it?\n'
+      'Then verify the 5 important permissions + Smart Guard / Ask AI and Web Shield DNS Filter (Code vs. README), and mark each permission with a green mark if the code behind it is positive and matches README.md.\n'
+      'Then, if the app is safe, provide the official GitHub Releases APK download link.';
 }
 
 class PermissionAwarenessItem {
@@ -237,7 +236,9 @@ class PermissionAwarenessPage extends StatelessWidget {
               ),
             ],
           ),
-          body: ListView(
+          body: HorizontalSwipeRegion(
+            onSwipeBackward: () => Navigator.of(context).maybePop(),
+            child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
               // Verification & Open-Source Banner
@@ -398,6 +399,7 @@ class PermissionAwarenessPage extends StatelessWidget {
               const SizedBox(height: 14),
               ...orderedItems.map((item) => _buildPermissionCard(theme, item)),
             ],
+          ),
           ),
         );
       },

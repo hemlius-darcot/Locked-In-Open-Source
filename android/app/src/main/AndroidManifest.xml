@@ -19,6 +19,7 @@
     <application
         android:label="Locked In"
         android:name="${applicationName}"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher">
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

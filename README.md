@@ -11,7 +11,8 @@
 Other developers encourage everyone to install their apps. **I actively discourage you from installing Locked In** if you have even minimal self-control.
 
 - **Do NOT install Locked In** if you can already manage your screen time with basic willpower. Instead, use ordinary productivity tools for daily routine building, routine tracking, distraction tracking, exam tracking, and consistency tracking (such as **DayAura**).
-- **Locked In is built ONLY** for people who have completely lost control over digital addiction—serious students (SSC, HSC, University Admission, Medical, Engineering, BCS/Job prep), programmers, researchers, and individuals whose lives and studies are being severely harmed by reels, shorts, social media, or harmful websites, and who repeatedly uninstall normal blockers in moments of weakness.
+- **Locked In is NOT for everyone.** It is built **ONLY** for people who cannot control their digital addiction and want to lock their subconscious impulses inside their own self-created timer and rules **without any second person's interference** (unlike Google Parental Control)—especially serious students (SSC, HSC, University Admission, Medical, Engineering, BCS/Job prep), programmers, researchers, and anyone whose life or studies are being harmed by reels, shorts, social media, or harmful websites.
+- **Avoid Personal & Sensitive Activity During Active Time Lock:** Because this is a free, non-commercial open-source project with **no business motive**, the developer may not always have the time to provide instant bug fixes or dedicated cybersecurity support. Therefore, we strongly recommend **not using personal or sensitive apps/accounts while a Time Lock is running**. Since the entire app is open-source, anyone can also inspect the code and build their own personal APK directly from this repository.
 
 ---
 

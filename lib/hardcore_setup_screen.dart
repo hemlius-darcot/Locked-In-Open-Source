@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'community/horizontal_swipe_region.dart';
 import 'distraction_service.dart';
 import 'locked_in_i18n.dart';
 
@@ -150,7 +151,9 @@ class _HardcoreSetupPageState extends State<HardcoreSetupPage>
               ),
             ],
           ),
-          body: ListView(
+          body: HorizontalSwipeRegion(
+            onSwipeBackward: () => Navigator.of(context).maybePop(),
+            child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
               // Step 1: Accounts Logout + Wi-Fi check
@@ -432,6 +435,7 @@ class _HardcoreSetupPageState extends State<HardcoreSetupPage>
                   ),
                 ),
             ],
+          ),
           ),
         );
       },
