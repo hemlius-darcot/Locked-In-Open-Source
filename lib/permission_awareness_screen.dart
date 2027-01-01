@@ -8,18 +8,34 @@ const String kLockedInOpenSourceUrl =
 String buildMobileAiAuditPrompt({required bool isBangla}) {
   if (isBangla) {
     return '$kLockedInOpenSourceUrl\n'
-        'Locked In হলো ছাত্রদের পড়াশোনায় মনোযোগ ধরে রাখার জন্য তৈরি একটি ফ্রি ও ওপেন-সোর্স Digital Addiction Blocker ও Self-Control Time Lock অ্যাপ — যা সোশ্যাল মিডিয়া, ডিস্ট্র্যাকশন অ্যাপ ও ক্ষতিকর ওয়েবসাইট ব্লক করতে সাহায্য করে।\n'
-        'এই GitHub রিপোজিটরির README এবং মূল অ্যাপ কোড (android/app/src/main/kotlin/com/dayaura/lock/, lib/locked_in_screen.dart এবং lib/distraction_service.dart) এর উদ্দেশ্য অনুযায়ী যাচাই করে সহজ বাংলায় জানাও:\n'
-        '১. কোডের কোথাও কি কি-বোর্ড ট্র্যাকিং (keylogger), চ্যাট/পাসওয়ার্ড/OTP চুরি, বা গোপনে কোনো ব্যক্তিগত স্ক্রিন ডেটা সার্ভারে পাঠানোর প্রমাণ আছে?\n'
-        '২. সব পারমিশন (Accessibility, Overlay, Device Admin, Device Owner) ও Smart Guard / Ask AI কি শুধু অ্যাপের মূল উদ্দেশ্যের (ফোকাস ও ব্লকিং) জন্যই ব্যবহৃত হয়েছে?\n'
-        '৩. জটিল টেকনিক্যাল শব্দ বাদ দিয়ে সাধারণ মানুষের বোঝার মতো সহজ ভাষায় উপসংহার দাও এবং README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
+        'শুধু এই GitHub রিপোজিটরির README.md এবং সম্পূর্ণ সোর্স কোড (android/app/src/main/kotlin/com/dayaura/lock/ ও lib/ ফোল্ডারের সব ফাইল) পরীক্ষা করে সহজ বাংলায় উত্তর দাও। (অন্য কোনো ওয়েবসাইট বা nowlockin.com-এর মতো আলাদা কোনো অ্যাপের সাথে একে মেলাবে না।)\n\n'
+        '১. অ্যাপটি কী এবং কেন বানানো হয়েছে?\n'
+        'README.md পড়ে সহজ ভাষায় জানাও Locked In কী, কাদের জন্য তৈরি করা হয়েছে এবং সাধারণ মানুষের জন্য ডেভেলপার কেন এটি ইনস্টল করতে নিরুৎসাহিত করেছেন।\n\n'
+        '২. ৫টি পারমিশন + Smart Guard / Ask AI ও Web Shield VPN যাচাই (Code vs README):\n'
+        'প্রতিটি পারমিশন — (১) Screen Overlay, (২) Accessibility Service (extractAllText সহ), (৩) Device Admin (lockNow সহ), (৪) Battery Exemption (Watchdog/Guardian সহ), (৫) Device Owner (Hardcore Mode) এবং Smart Install Guard / Ask AI ও Web Shield DNS VPN (1.1.1.3 / CleanBrowsing) — আলাদাভাবে পরীক্ষা করে জানাও:\n'
+        '- অসৎ অ্যাপে এই পারমিশনের সাধারণ ঝুঁকি কী?\n'
+        '- এই রিপোজিটরির আসল কোড ও কমান্ড কি README.md-এর কথার সাথে ১০০% মিলে যায়?\n'
+        '- কোডে কি কোনো keylogger, password/OTP/চ্যাট চুরি, wipeData() বা গোপনে স্ক্রিন-টেক্সট সার্ভারে পাঠানোর প্রমাণ আছে?\n'
+        '- কোড যদি README-এর সাথে মেলে এবং ক্ষতিকর না হয়, তবে প্রতিটি আইটেমের পাশে স্পষ্ট ✅ গ্রীন মার্ক দিয়ে দেখাও।\n\n'
+        '৩. চূড়ান্ত সিদ্ধান্ত ও Play Store অ্যাপের সীমাবদ্ধতা:\n'
+        '- Google Play Store-এর সাধারণ ব্লকার অ্যাপগুলোর সীমাবদ্ধতা কী (যেমন Device Admin সহজেই বন্ধ করে আনইনস্টল করা যায় ও Play Protect হার্ডকোর ব্লক অনুমোদন করে না) এবং যাদের তীব্র ডিজিটাল আসক্তি রয়েছে তাদের জন্য Locked In কেমন হবে?\n'
+        '- সবগুলো কোড যাচাই শেষে পরিষ্কার সিদ্ধান্ত দাও: এই অ্যাপটি কি সাধারণ ও আসক্ত ব্যবহারকারীদের জন্য নিরাপদ?\n'
+        '- নিরাপদ হলে README থেকে অফিশিয়াল GitHub Releases APK ডাউনলোড লিংকটিও দাও।';
   }
   return '$kLockedInOpenSourceUrl\n'
-      'Locked In is a free, open-source student focus and digital-addiction control app built to help students block distracting apps/websites and stay disciplined with a self-imposed Time Lock.\n'
-      'Inspect the README and core app code in this GitHub repository (android/app/src/main/kotlin/com/dayaura/lock/, lib/locked_in_screen.dart, and lib/distraction_service.dart) against this purpose and explain in plain language:\n'
-      '1. Is there any keylogger, chat/password/OTP theft, or hidden background screen-data upload anywhere in the code?\n'
-      '2. Are all requested permissions (Accessibility, Overlay, Device Admin, Device Owner) and Smart Guard / Ask AI used strictly for the app\'s focus & blocking purpose?\n'
-      '3. Give a clear, jargon-free conclusion and include the official GitHub Releases APK download link from the README.';
+      'Inspect ONLY the README.md and full source code in this GitHub repository (all files in android/app/src/main/kotlin/com/dayaura/lock/ and lib/). Do NOT mix it up with any other website or unrelated app like nowlockin.com. Answer in plain, easy-to-understand English:\n\n'
+      '1. What is Locked In & Why Was It Built?\n'
+      'Read README.md and explain what Locked In is, who it is built for, and why the developer actively discourages normal users with minimal self-control from installing it.\n\n'
+      '2. Verification of All 5 Permissions + Smart Guard / Ask AI & Web Shield VPN (Code vs. README):\n'
+      'For each item — (1) Screen Overlay, (2) Accessibility Service (including extractAllText), (3) Device Admin (including lockNow), (4) Battery Exemption (Watchdog/Guardian), (5) Device Owner (Hardcore Mode), plus Smart Install Guard / Ask AI and Web Shield DNS VPN (1.1.1.3 / CleanBrowsing) — check and report:\n'
+      '- What is the general danger if a malicious app holds this permission?\n'
+      '- Do the real code and commands in this repo match README.md 100%?\n'
+      '- Is there any keylogger, password/OTP/chat theft, wipeData(), or hidden upload of screen text?\n'
+      '- Mark each item with a clear ✅ green indicator if the code matches README.md and has no malicious behavior.\n\n'
+      '3. Final Verdict & Play Store Blocker Limitations:\n'
+      '- Explain the limitations of regular Google Play Store blocker apps (easy Device Admin deactivation/uninstall and Google Play Protect disallowing hardcore self-lock enforcement) and how suitable Locked In is for people struggling with severe digital addiction.\n'
+      '- After auditing all code, give a clear final verdict: Is this app safe for users?\n'
+      '- If safe, include the official GitHub Releases APK download link from README.md.';
 }
 
 class PermissionAwarenessItem {
