@@ -744,12 +744,6 @@ class DayAuraDeviceAdminReceiver : DeviceAdminReceiver() {
                 (prefs.getBoolean("locked_in_active", false) && System.currentTimeMillis() < untilEpoch)
 
         if (isLocked) {
-            // Hardcore Lock: Instantly turn off and lock the device screen!
-            try {
-                val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
-                dpm?.lockNow()
-            } catch (_: Exception) {}
-
             try {
                 DayAuraWatchdogReceiver.scheduleWatchdog(context.applicationContext, 500L)
             } catch (_: Exception) {}
@@ -767,11 +761,6 @@ class DayAuraDeviceAdminReceiver : DeviceAdminReceiver() {
                 (prefs.getBoolean("locked_in_active", false) && System.currentTimeMillis() < untilEpoch)
 
         if (isLocked) {
-            try {
-                val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
-                dpm?.lockNow()
-            } catch (_: Exception) {}
-
             try {
                 DayAuraWatchdogReceiver.scheduleWatchdog(context.applicationContext, 100L)
             } catch (_: Exception) {}
