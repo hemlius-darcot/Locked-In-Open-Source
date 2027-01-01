@@ -792,14 +792,31 @@ class MainActivity : FlutterActivity() {
                             }
                         } catch (_: Exception) {}
 
-                        // Ensure VPN is completely stopped during Time Lock to prevent DoT conflict
-                        try {
-                            val stopVpn = Intent(this@MainActivity, DayAuraDnsVpnService::class.java).apply {
-                                action = DayAuraDnsVpnService.ACTION_STOP_VPN
-                            }
-                            startService(stopVpn)
-                            DayAuraDeviceAdminReceiver.bindAlwaysOnVpn(applicationContext, false)
-                        } catch (_: Exception) {}
+                        val dpmLock = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
+                        val isOwner = dpmLock?.isDeviceOwnerApp(packageName) == true
+                        if (isOwner) {
+                            // Hardcore Mode (Device Owner): Kernel Private DNS handles filtering without VPN
+                            try {
+                                val stopVpn = Intent(this@MainActivity, DayAuraDnsVpnService::class.java).apply {
+                                    action = DayAuraDnsVpnService.ACTION_STOP_VPN
+                                }
+                                startService(stopVpn)
+                                DayAuraDeviceAdminReceiver.bindAlwaysOnVpn(applicationContext, false)
+                            } catch (_: Exception) {}
+                        } else {
+                            // Standard Mode: Keep DayAuraDnsVpnService active so Adult & Gambling DNS blocking works!
+                            try {
+                                distractingPrefs.edit().putBoolean("vpn_shield_enabled", true).apply()
+                                if (android.net.VpnService.prepare(this@MainActivity) == null) {
+                                    val vpnIntent = Intent(this@MainActivity, DayAuraDnsVpnService::class.java)
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        startForegroundService(vpnIntent)
+                                    } else {
+                                        startService(vpnIntent)
+                                    }
+                                }
+                            } catch (_: Exception) {}
+                        }
 
                         DayAuraPackageInstallReceiver.clearGuardSessionStates(applicationContext)
                         DayAuraDeviceAdminReceiver.suspendAllDistractingApps(applicationContext, true)
@@ -955,8 +972,10 @@ class MainActivity : FlutterActivity() {
                 }
                 "startVpn" -> {
                     try {
-                        if (DayAuraDeviceAdminReceiver.isTimeLockActive(applicationContext)) {
-                            // In Time Lock, Kernel Private DNS & Chrome policies handle protection directly without VPN
+                        val dpmVpn = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
+                        if (DayAuraDeviceAdminReceiver.isTimeLockActive(applicationContext) &&
+                            dpmVpn?.isDeviceOwnerApp(packageName) == true) {
+                            // In Hardcore Mode (Device Owner) Time Lock, Kernel Private DNS & Chrome policies handle protection directly without VPN
                             result.success(true)
                             return@setMethodCallHandler
                         }

@@ -477,6 +477,18 @@ class DayAuraDeviceAdminReceiver : DeviceAdminReceiver() {
                             } catch (e: Exception) {
                                 e.printStackTrace()
                             }
+                            try {
+                                // Block changing System Date & Time to bypass Time Lock timer
+                                dpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_DATE_TIME)
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                            try {
+                                // Block booting into Android Safe Mode to bypass third-party guards
+                                dpm.addUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
                             // Layer 2: Android OS Kernel Private DNS (DNS-over-TLS)
                             enableKernelPrivateDns(context, true)
                             // Layer 3: Enterprise Managed Policy for Browsers (Shorts, Reels, Adult/Gambling)
@@ -492,6 +504,12 @@ class DayAuraDeviceAdminReceiver : DeviceAdminReceiver() {
                             } catch (_: Exception) {}
                             try {
                                 dpm.clearUserRestriction(admin, UserManager.DISALLOW_APPS_CONTROL)
+                            } catch (_: Exception) {}
+                            try {
+                                dpm.clearUserRestriction(admin, UserManager.DISALLOW_CONFIG_DATE_TIME)
+                            } catch (_: Exception) {}
+                            try {
+                                dpm.clearUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
                             } catch (_: Exception) {}
                             // Revert Kernel Private DNS and Enterprise Policies if Web Shield is not active
                             enableKernelPrivateDns(context, false)

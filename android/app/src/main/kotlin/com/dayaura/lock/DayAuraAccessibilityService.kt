@@ -670,13 +670,13 @@ class DayAuraAccessibilityService : AccessibilityService() {
         if (pkg.isEmpty()) return 0L
         val now = System.currentTimeMillis()
         val isForeground = (activeAppPackage == pkg)
-        // Battery Saver: Only run system database queries if the app is currently in foreground,
-        // or explicitly requested (forceSystemQuery). Background apps use the accumulated daily usage in RAM.
-        var total = if (isForeground || forceSystemQuery) {
+        val stored = appDailyUsageSeconds[pkg] ?: 0L
+        val sysSec = if (isForeground || forceSystemQuery) {
             getSystemUsageSeconds(pkg, forceQuery = forceSystemQuery)
         } else {
-            appDailyUsageSeconds[pkg] ?: 0L
+            0L
         }
+        var total = maxOf(stored, sysSec)
 
         if (isForeground && activeAppForegroundStart > 0L) {
             val sessionElapsed = maxOf(0L, (now - activeAppForegroundStart) / 1000L)
@@ -684,6 +684,9 @@ class DayAuraAccessibilityService : AccessibilityService() {
             total = maxOf(total, sessionBase + sessionElapsed)
         }
         appDailyUsageSeconds[pkg] = total
+        if (isForeground && total > stored && total % 15L == 0L) {
+            saveDailyUsage()
+        }
         return total
     }
 

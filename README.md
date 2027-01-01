@@ -31,13 +31,13 @@ Locked In is my effort to build the strongest self-control blocker possible—**
 
 ## What Locked In Does
 
-- **Strict Time Lock:** While a Time Lock timer is active, you cannot turn off Device Admin or uninstall the app until the timer finishes.
-- **Adult & Gambling Site Blocking + SafeSearch:** Blocks adult/gambling domains and enforces SafeSearch (with optional single-browser enforcement for Google Chrome).
+- **Strict Time Lock & 2-Hour Commitment Grace Window:** During the first 2 hours of a Time Lock, an intentional Emergency Unlock PIN is shown so new users can test Locked In and decide whether to commit. After the 2-hour window, the lock cannot be exited until the timer finishes.
+- **Adult & Gambling Site Blocking + SafeSearch:** Blocks adult/gambling domains and enforces SafeSearch (with `Other Browsers` permanently blocked so only Google Chrome is usable).
 - **YouTube Shorts & Distraction App Blocking:** Blocks YouTube Shorts and lets you either fully block distracting apps (`0m`) or enforce strict daily minute quotas.
 - **New App Smart Guard:** While locked, newly installed apps are verified so only educational/self-improvement apps are allowed immediately.
 - **Two Modes:**
-  - **Standard Lock Mode:** Screen Overlay + Accessibility Guard + Device Admin + Battery Exemption (no account logout or Wi-Fi required; Device Admin auto-disables when unlocked).
-  - **Optional Hardcore Mode (Device Owner):** Built-in Wireless Debugging pairing (`LocalWirelessAdbHelper.kt`, `WirelessAdbPairingReceiver.kt`) enabling grayed-out launcher icon freeze (`setPackagesSuspended`) and OS-level uninstall lock.
+  - **Standard Lock Mode:** Screen Overlay + Accessibility Guard + Device Admin + Battery Exemption + On-Device Web Shield DNS Filter (easy phone-only setup; Settings tampering is guarded by Accessibility & Watchdog, though Android OS itself only guarantees 100% OS-level unbreakable uninstall lock in Hardcore Mode).
+  - **Optional Hardcore Mode (Device Owner):** Built-in Wireless Debugging pairing (`LocalWirelessAdbHelper.kt`, `WirelessAdbPairingReceiver.kt`) enabling grayed-out launcher icon freeze (`setPackagesSuspended`), OS-level uninstall lock (`setUninstallBlocked`), `DISALLOW_CONFIG_VPN`, `DISALLOW_APPS_CONTROL`, `DISALLOW_CONFIG_DATE_TIME`, and `DISALLOW_SAFE_BOOT`.
 
 ---
 
